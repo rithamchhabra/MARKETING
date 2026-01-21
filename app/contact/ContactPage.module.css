@@ -1,0 +1,254 @@
+.page {
+    background: white;
+}
+
+.contactSection {
+    padding: 8rem 0 5rem;
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+}
+
+@media (max-width: 640px) {
+    .contactSection {
+        padding: 12rem 0 10rem;
+    }
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 100%;
+}
+
+@media (min-width: 1024px) {
+    .grid {
+        grid-template-columns: 1fr 1.1fr;
+    }
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: hsl(var(--primary) / 0.1);
+    color: hsl(var(--primary));
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+.sectionTitle {
+    font-size: clamp(1.75rem, 4vw, 3.5rem);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+    word-break: break-word;
+    max-width: 100%;
+}
+
+.sectionDesc {
+    font-size: 1.15rem;
+    color: #64748b;
+    margin-bottom: 3rem;
+    max-width: 500px;
+}
+
+.contactCards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+}
+
+.infoCard {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.iconBox {
+    width: 50px;
+    height: 50px;
+    background: hsl(var(--primary) / 0.1);
+    color: hsl(var(--primary));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.infoCard h4 {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-bottom: 0.25rem;
+}
+
+.infoCard p {
+    font-size: 1.1rem;
+    color: #1e293b;
+    font-weight: 700;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+.trustSection {
+    padding-top: 2rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.trustSection p {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.trustLogos {
+    display: flex;
+    gap: 2rem;
+    color: #cbd5e1;
+}
+
+.formCol {
+    position: sticky;
+    top: 8rem;
+    width: 100%;
+}
+
+.formWrapper {
+    background: white;
+    padding: 3rem;
+    border-radius: 2rem;
+    box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+    width: 100%;
+}
+
+.formWrapper h3 {
+    font-size: 1.75rem;
+    margin-bottom: 2rem;
+    color: #1e293b;
+}
+
+.orDivider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 2rem 0;
+    color: #94a3b8;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.orDivider::before,
+.orDivider::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.orDivider span {
+    padding: 0 1rem;
+}
+
+@media (max-width: 1024px) {
+    .infoCol {
+        text-align: center;
+        width: 100%;
+        max-width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .sectionDesc {
+        margin: 0 auto 3rem;
+        max-width: 100%;
+    }
+
+    .contactCards {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .trustSection {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .formCol {
+        position: static;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+}
+
+.whatsappFormBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 1rem;
+    background: #25d366;
+    color: white;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.whatsappFormBtn:hover {
+    background: #128c7e;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px rgba(37, 211, 102, 0.4);
+}
+
+@media (max-width: 640px) {
+    .formWrapper {
+        padding: 2rem 1.25rem;
+        border-radius: 1.5rem;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .infoCard {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        gap: 1rem;
+    }
+
+    .infoCard h4 {
+        font-size: 0.85rem;
+    }
+
+    .infoCard p {
+        font-size: 0.95rem;
+        word-break: break-all;
+    }
+
+    .sectionTitle {
+        font-size: 1.75rem;
+    }
+
+    .sectionDesc {
+        font-size: 1rem;
+    }
+}

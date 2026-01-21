@@ -1,0 +1,257 @@
+.page {
+    min-height: 100vh;
+}
+
+.hero {
+    position: relative;
+    min-height: 500px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+}
+
+.heroOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.5) 100%);
+    display: flex;
+    align-items: center;
+    padding: 4rem 0;
+}
+
+.backLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: white;
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+    transition: opacity 0.3s;
+}
+
+.backLink:hover {
+    opacity: 1;
+}
+
+.category {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: hsl(var(--primary) / 0.2);
+    color: white;
+    border-radius: 2rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.title {
+    font-size: 3rem;
+    color: white;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 2rem;
+    }
+}
+
+.resultBadge {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: hsl(var(--primary));
+    color: white;
+    border-radius: var(--radius);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.overview {
+    padding: 4rem 0;
+    background: hsl(var(--muted));
+}
+
+.overviewGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.overviewItem {
+    text-align: center;
+    padding: 2rem;
+    background: hsl(var(--card));
+    border-radius: var(--radius);
+    border: 1px solid hsl(var(--border));
+}
+
+.icon {
+    color: hsl(var(--primary));
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+.overviewItem h3 {
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+    color: hsl(var(--muted-foreground));
+}
+
+.overviewItem p {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: hsl(var(--foreground));
+}
+
+.content {
+    padding: 5rem 0;
+}
+
+.contentGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+}
+
+@media (min-width: 768px) {
+    .contentGrid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.contentBlock h2 {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+    color: hsl(var(--foreground));
+}
+
+.contentBlock p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: hsl(var(--muted-foreground));
+}
+
+.results {
+    padding: 5rem 0;
+    background: hsl(var(--muted));
+}
+
+.sectionTitle {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.resultsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.resultCard {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: hsl(var(--card));
+    border-radius: var(--radius);
+    border: 1px solid hsl(var(--border));
+    transition: all 0.3s;
+}
+
+.resultCard:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.checkIcon {
+    color: hsl(var(--primary));
+    flex-shrink: 0;
+}
+
+.resultCard p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: hsl(var(--foreground));
+}
+
+.approach {
+    padding: 5rem 0;
+}
+
+.approachList {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.approachItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: hsl(var(--card));
+    border-radius: var(--radius);
+    border: 1px solid hsl(var(--border));
+}
+
+.stepNumber {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: 50%;
+    font-size: 1.25rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.approachItem p {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    padding-top: 0.5rem;
+}
+
+.testimonial {
+    padding: 5rem 0;
+    background: var(--gradient-dark);
+}
+
+.testimonialCard {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 3rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.quote {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: white;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+}
+
+.author {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .quote {
+        font-size: 1.125rem;
+    }
+}

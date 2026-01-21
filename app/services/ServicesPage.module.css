@@ -1,0 +1,191 @@
+.hero {
+    padding: 10rem 0 5rem;
+    text-align: center;
+    background: white;
+}
+
+.title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 1.5rem;
+}
+
+.description {
+    font-size: 1.1rem;
+    color: hsl(var(--muted-foreground));
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.megaSection {
+    padding-bottom: 8rem;
+}
+
+.megaGrid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 3rem;
+}
+
+@media (min-width: 640px) {
+    .megaGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .megaGrid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.categoryCard {
+    position: relative;
+    background: linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--muted) / 0.3) 100%);
+    border: 1px solid hsl(var(--border));
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.categoryCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+}
+
+.categoryCard:hover::before {
+    transform: scaleX(1);
+}
+
+.categoryCard:hover {
+    transform: translateY(-8px);
+    box-shadow:
+        0 20px 40px rgba(59, 130, 246, 0.15),
+        0 10px 20px rgba(147, 51, 234, 0.1),
+        0 0 0 1px rgba(59, 130, 246, 0.1);
+    border-color: hsl(var(--primary) / 0.3);
+}
+
+.categoryHeader {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid hsl(var(--border) / 0.5);
+}
+
+.categoryIcon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.15), hsl(var(--primary) / 0.05));
+    color: hsl(var(--primary));
+    border-radius: 12px;
+    flex-shrink: 0;
+    position: relative;
+    box-shadow:
+        0 4px 12px rgba(59, 130, 246, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.3s;
+}
+
+.categoryCard:hover .categoryIcon {
+    transform: scale(1.05) rotate(5deg);
+    box-shadow:
+        0 6px 16px rgba(59, 130, 246, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.categoryHeader h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+    background: linear-gradient(135deg, hsl(var(--foreground)), hsl(var(--foreground) / 0.8));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.servicesList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+}
+
+.servicesList li {
+    padding: 0;
+}
+
+.servicesList a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.125rem;
+    background: linear-gradient(135deg, hsl(var(--muted) / 0.4), hsl(var(--muted) / 0.2));
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: hsl(var(--foreground));
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    overflow: hidden;
+}
+
+.servicesList a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--gradient-primary);
+    transform: scaleY(0);
+    transition: transform 0.3s;
+}
+
+.servicesList a::after {
+    content: '→';
+    position: absolute;
+    right: 1rem;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s;
+    color: hsl(var(--primary));
+    font-weight: 700;
+}
+
+.servicesList a:hover {
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.12), hsl(var(--primary) / 0.06));
+    border-color: hsl(var(--primary) / 0.2);
+    color: hsl(var(--primary));
+    transform: translateX(6px);
+    padding-right: 2.5rem;
+}
+
+.servicesList a:hover::before {
+    transform: scaleY(1);
+}
+
+.servicesList a:hover::after {
+    opacity: 1;
+    transform: translateX(0);
+}

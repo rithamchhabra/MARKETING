@@ -1,0 +1,73 @@
+.hero {
+    padding: 10rem 0 5rem;
+    text-align: center;
+    background: hsl(var(--muted));
+}
+
+.title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 1.5rem;
+}
+
+.description {
+    font-size: 1.2rem;
+    color: hsl(var(--muted-foreground));
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.storyGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.storyContent h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.storyContent p {
+    font-size: 1.1rem;
+    color: hsl(var(--muted-foreground));
+    margin-bottom: 1.5rem;
+}
+
+.values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.valueItem h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: hsl(var(--primary));
+}
+
+.storyVisual {
+    display: flex;
+    justify-content: center;
+}
+
+.imagePlaceholder {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: var(--gradient-primary);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 2rem;
+    opacity: 0.8;
+}
+
+@media (min-width: 1024px) {
+    .storyGrid {
+        grid-template-columns: 1.2fr 0.8fr;
+    }
+}

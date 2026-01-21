@@ -1,0 +1,270 @@
+.page {
+    background: white;
+}
+
+.hero {
+    padding: 10rem 0 6rem;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+
+.heroGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+@media (min-width: 1024px) {
+    .heroGrid {
+        grid-template-columns: 1.2fr 0.8fr;
+    }
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: hsl(var(--primary) / 0.1);
+    color: hsl(var(--primary));
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+.title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+}
+
+.description {
+    font-size: 1.15rem;
+    color: #64748b;
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+}
+
+.heroVisual {
+    display: flex;
+    justify-content: center;
+}
+
+.visualCard {
+    width: 100%;
+    max-width: 450px;
+    background: #0f172a;
+    border-radius: 1rem;
+    box-shadow: 0 40px 80px -20px rgba(15, 23, 42, 0.3);
+    overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+    .hero {
+        padding: 8rem 0 4rem;
+        text-align: center;
+    }
+
+    .description {
+        margin: 0 auto 2.5rem;
+    }
+
+    .heroVisual {
+        order: -1;
+    }
+}
+
+.visualHeader {
+    padding: 1rem;
+    background: #1e293b;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.visualDot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #475569;
+}
+
+.visualBody {
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.mockGraph {
+    height: 120px;
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.bar {
+    flex: 1;
+    background: var(--gradient-primary);
+    border-radius: 4px 4px 0 0;
+    animation: barGrow 1.5s ease-out forwards;
+    transform-origin: bottom;
+}
+
+@keyframes barGrow {
+    from {
+        transform: scaleY(0);
+    }
+
+    to {
+        transform: scaleY(1);
+    }
+}
+
+.mockStats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.statVal {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: white;
+}
+
+.statLab {
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+.detailsSection {
+    padding: 8rem 0;
+}
+
+.detailsGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5rem;
+}
+
+@media (min-width: 1024px) {
+    .detailsGrid {
+        grid-template-columns: 1.5fr 1fr;
+    }
+}
+
+.infoBlock {
+    margin-bottom: 4rem;
+}
+
+.iconHeading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.infoIcon {
+    color: hsl(var(--primary));
+}
+
+.infoBlock h2 {
+    font-size: 2rem;
+}
+
+.infoBlock p {
+    font-size: 1.1rem;
+    color: #475569;
+}
+
+.approachList {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.approachItem {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding: 1.5rem;
+    background: #f8fafc;
+    border-radius: 12px;
+}
+
+@media (max-width: 640px) {
+    .approachItem {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: left;
+    }
+
+    .detailsSection {
+        padding: 5rem 0;
+    }
+}
+
+.stepNum {
+    width: 36px;
+    height: 36px;
+    background: hsl(var(--primary));
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.premiumBox {
+    padding: 2.5rem;
+    background: white;
+    border-radius: 1.5rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2.5rem;
+}
+
+.premiumBox h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.toolsGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.toolTag {
+    padding: 0.4rem 1rem;
+    background: #f1f5f9;
+    color: #475569;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.resultsBox {
+    background: var(--gradient-dark);
+    color: white;
+    border: none;
+}
+
+.resultsBox h3 {
+    color: white;
+    margin-bottom: 0;
+}
+
+.resultsValue {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-top: 1.5rem;
+    color: hsl(var(--primary));
+}
