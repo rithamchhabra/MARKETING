@@ -10,6 +10,17 @@
     border-bottom: 1px solid hsl(var(--border) / 0.8);
 }
 
+.dark {
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .logo,
+.dark .navLink,
+.dark .mobileMenuToggle {
+    color: #ffffff;
+}
+
 .scrolled {
     background: #ffffff;
     padding: 0.75rem 0;
@@ -43,7 +54,7 @@
     font-family: var(--font-outfit);
     font-size: 1.5rem;
     font-weight: 800;
-    color: hsl(var(--foreground));
+    color: #000000;
     display: flex;
     align-items: center;
     gap: 0.25rem;
@@ -67,7 +78,7 @@
 .navLink {
     font-size: 0.95rem;
     font-weight: 600;
-    color: hsl(var(--foreground));
+    color: #000000;
     display: flex;
     align-items: center;
     gap: 0.25rem;
@@ -206,7 +217,7 @@
 
 .mobileMenuToggle {
     display: block;
-    color: hsl(var(--foreground));
+    color: #000000;
 }
 
 .mobileNav {

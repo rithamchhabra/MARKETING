@@ -5,9 +5,21 @@
 .hero {
     padding: 10rem 0 6rem;
     background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.heroBeamsContainer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.6;
 }
 
 .heroGrid {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: 1fr;
     gap: 4rem;
@@ -43,6 +55,39 @@
     color: #64748b;
     max-width: 600px;
     margin-bottom: 2.5rem;
+}
+
+.heroActionButtons {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.darkTheme .heroActionButtons {
+    justify-content: center;
+}
+
+.secondaryHeroBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 3.5rem;
+    padding: 0 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: inherit;
+    border: 2px solid hsl(var(--primary) / 0.5);
+    border-radius: 100px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    background: transparent;
+}
+
+.secondaryHeroBtn:hover {
+    background: hsl(var(--primary) / 0.1);
+    border-color: hsl(var(--primary));
+    transform: translateY(-2px);
 }
 
 .heroVisual {
@@ -267,4 +312,246 @@
     font-weight: 800;
     margin-top: 1.5rem;
     color: hsl(var(--primary));
+}
+
+/* Portfolio Section */
+.portfolioSection {
+    padding: 8rem 0;
+    background: white;
+}
+
+.portfolioHeader {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 5rem;
+}
+
+.portfolioHeader h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.portfolioHeader p {
+    font-size: 1.15rem;
+    color: #64748b;
+}
+
+.portfolioCategoriesWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6rem;
+}
+
+.portfolioCategoryBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.categoryTitle {
+    font-size: 2rem;
+    font-weight: 700;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid hsl(var(--primary) / 0.2);
+    display: inline-block;
+    color: inherit;
+    margin-bottom: 1rem;
+}
+
+.portfolioGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+
+.portfolioCard {
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.portfolioCard:hover {
+    transform: translateY(-5px);
+}
+
+.portfolioImageWrapper {
+    display: block;
+    width: 100%;
+}
+
+.portfolioImage {
+    width: 100%;
+    height: 250px;
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    position: relative;
+    overflow: hidden;
+}
+
+.portfolioIframeContainer {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.portfolioIframe {
+    width: 400%;
+    height: 400%;
+    transform: scale(0.25);
+    transform-origin: top left;
+    border: none;
+    pointer-events: none;
+    user-select: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: white;
+}
+
+.portfolioInfo {
+    padding: 1.5rem;
+}
+
+.portfolioInfo h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.portfolioInfo p {
+    color: #64748b;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.portfolioLink {
+    color: hsl(var(--primary));
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.portfolioLink:hover {
+    text-decoration: underline;
+}
+
+/* --- Dark Theme Overrides for Web Dev Page --- */
+.darkTheme {
+    background: #000000;
+    color: #ffffff;
+}
+
+.darkTheme .hero {
+    background: transparent; 
+}
+
+.darkTheme .heroVisual {
+    display: none;
+}
+
+.darkTheme .heroGrid {
+    grid-template-columns: 1fr;
+    text-align: center;
+}
+
+.darkTheme .heroContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.darkTheme .heroActionButtons a {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.darkTheme .heroActionButtons a:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: #ffffff !important;
+}
+
+.darkTheme .description {
+    color: #a1a1aa;
+    margin: 0 auto 2.5rem;
+}
+
+.darkTheme .title {
+    color: #ffffff;
+}
+
+.darkTheme .badge {
+    background: rgba(255, 255, 255, 0.1);
+    color: #60a5fa; 
+}
+
+.darkTheme .detailsSection {
+    background: #000000;
+}
+
+.darkTheme .infoBlock h2 {
+    color: #ffffff;
+}
+
+.darkTheme .infoBlock p {
+    color: #a1a1aa;
+}
+
+.darkTheme .approachItem {
+    background: #18181b;
+    color: #ffffff;
+}
+
+.darkTheme .approachItem p {
+    color: #a1a1aa;
+}
+
+.darkTheme .premiumBox {
+    background: #18181b;
+    border-color: #27272a;
+    color: #ffffff;
+}
+
+.darkTheme .premiumBox h3 {
+    color: #ffffff;
+}
+
+.darkTheme .toolTag {
+    background: #27272a;
+    color: #ffffff;
+}
+
+.darkTheme .portfolioSection {
+    background: #000000;
+}
+
+.darkTheme .portfolioHeader h2 {
+    color: #ffffff;
+}
+
+.darkTheme .portfolioHeader p {
+    color: #a1a1aa;
+}
+
+.darkTheme .portfolioCard {
+    background: #18181b;
+}
+
+.darkTheme .portfolioImage {
+    background: #27272a;
+    color: #a1a1aa;
+}
+
+.darkTheme .portfolioInfo h3 {
+    color: #ffffff;
+}
+
+.darkTheme .portfolioInfo p {
+    color: #a1a1aa;
 }

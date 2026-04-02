@@ -6,7 +6,7 @@ import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
 import { useState, useEffect } from "react";
 import { SERVICE_CATEGORIES } from "@/constants/services";
 
-const Header = () => {
+const Header = ({ dark = false }) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const [activeMega, setActiveMega] = useState(false);
@@ -21,13 +21,13 @@ const Header = () => {
 
     const navLinks = [
         { name: "Services", href: "/services", hasMega: true },
+        { name: "Portfolio", href: "/portfolio" },
         { name: "Case Studies", href: "/case-studies" },
         { name: "About", href: "/about" },
-        { name: "Blog", href: "/blog" },
     ];
 
     return (
-        <header className={`${styles.header} ${isScrolled ? styles.scrolled : ""} `}>
+        <header className={`${styles.header} ${isScrolled ? styles.scrolled : ""} ${dark ? styles.dark : ""}`}>
             <div className={`container ${styles.headerContainer} `}>
                 <Link href="/" className={styles.logo}>
                     Marketing<span>Niti</span>

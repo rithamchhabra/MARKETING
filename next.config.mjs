@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // output: 'export', // Enable this ONLY when running 'npm run build' for Hostinger
+  output: 'export', // Static export for Hostinger deployment
   images: {
     unoptimized: true,
   },
