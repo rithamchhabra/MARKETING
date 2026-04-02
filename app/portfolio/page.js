@@ -1,6 +1,10 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import InfiniteMenu from "@/components/ui/InfiniteMenu";
+import styles from "./Portfolio.module.css";
+import ScrollAnimation from "@/components/ui/ScrollAnimation";
+import { ExternalLink, ArrowRight } from "lucide-react";
+import Button from "@/components/ui/Button";
 
 const PORTFOLIO_CATEGORIES = [
     {
@@ -33,9 +37,7 @@ const PORTFOLIO_CATEGORIES = [
         projects: [
             { title: "PCL Construction", url: "https://www.pcl.com/ca/en", desc: "A global construction leader's digital infrastructure, highlighting multi-billion dollar projects and industrial expertise." },
             { title: "Triveni Group", url: "https://www.trivenigroup.com/", desc: "Industrial conglomerate hub for engineering, power, and sugar industries, built for B2B global standard engagement." },
-            { title: "Grizzly", url: "https://www.wearegrizzly.com", desc: "Cutting-edge creative agency site featuring bold typography and disruptive visual design to showcase brand identity." },
-            { title: "Blue Stag", url: "https://www.bluestag.co.uk", desc: "A creative branding agency portfolio that combines playful interactions with corporate professionalism." },
-            { title: "Ramotion", url: "https://www.ramotion.com", desc: "Digital product design studio showcase, focusing on high-end interface aesthetics and technical excellence." }
+            { title: "Blue Stag", url: "https://www.bluestag.co.uk", desc: "A creative branding agency portfolio that combines playful interactions with corporate professionalism." }
         ]
     },
     {
@@ -55,12 +57,10 @@ const PORTFOLIO_CATEGORIES = [
     }
 ];
 
-// Flatten all projects into a single items array for the menu
+// Flatten for the Hero menu
 const allItems = PORTFOLIO_CATEGORIES.flatMap(cat => 
     cat.projects.map(p => {
-        // Use the WordPress mshots API for live website screenshots if no manual image is provided
         const screenshotUrl = p.image || `https://s0.wp.com/mshots/v1/${encodeURIComponent(p.url)}?w=800&h=800`;
-        
         return {
             image: screenshotUrl,
             link: p.url,
@@ -77,33 +77,72 @@ export const metadata = {
 
 export default function PortfolioPage() {
     return (
-        <div style={{ background: '#000', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+        <div className={styles.portfolio}>
             <Header dark />
             
-            <main style={{ flex: 1, position: 'relative', height: 'calc(100vh - 80px)' }}>
-                <div style={{ 
-                    position: 'absolute', 
-                    top: '2rem', 
-                    left: '0', 
-                    right: '0', 
-                    zIndex: 10, 
-                    textAlign: 'center',
-                    pointerEvents: 'none'
-                }}>
-                    <h1 style={{ 
-                        color: 'white', 
-                        fontSize: 'clamp(1.5rem, 4vw, 2.5rem)', 
-                        fontWeight: 800,
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.1em',
-                        opacity: 0.8
-                    }}>
-                        Global Portfolio
-                    </h1>
+            {/* Interactive Hero Section */}
+            <section className={styles.hero}>
+                <div className={styles.heroTitleContainer}>
+                    <h1 className={styles.heroTitle}>Global Portfolio</h1>
                 </div>
-                
-                <InfiniteMenu items={allItems} scale={1.2} />
-            </main>
+                <InfiniteMenu items={allItems} scale={typeof window !== 'undefined' && window.innerWidth < 1024 ? 0.75 : 1.2} />
+            </section>
+
+            {/* Categorized Projects Section */}
+            <section className={styles.featuredSection}>
+                <div className="container">
+                    <ScrollAnimation className={styles.sectionHeader}>
+                        <h2>Featured Projects</h2>
+                        <p>A comprehensive look at our diverse expertise across various global industries and technical domains.</p>
+                    </ScrollAnimation>
+
+                    <div className={styles.categoriesWrapper}>
+                        {PORTFOLIO_CATEGORIES.map((catBlock, catIndex) => (
+                            <div key={catBlock.category} className={styles.categoryBlock}>
+                                <ScrollAnimation delay={0.1}>
+                                    <h3 className={styles.categoryTitle}>{catBlock.category}</h3>
+                                </ScrollAnimation>
+                                
+                                <div className={styles.projectGrid}>
+                                    {catBlock.projects.map((project, index) => (
+                                        <ScrollAnimation key={project.url} delay={0.1 * (index % 3 + 1)}>
+                                            <div className={styles.projectCard}>
+                                                <a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.imageWrapper}>
+                                                    {project.image ? (
+                                                        <img src={project.image} alt={project.title} className={styles.projectImage} />
+                                                    ) : (
+                                                        <div style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden' }}>
+                                                             <iframe 
+                                                                src={project.url} 
+                                                                title={project.title} 
+                                                                style={{ border: 'none', width: '400%', height: '400%', transform: 'scale(0.25)', transformOrigin: 'top left', position: 'absolute', top: 0, left: 0 }}
+                                                                loading="lazy"
+                                                                sandbox="allow-scripts allow-same-origin"
+                                                            />
+                                                            <div className={styles.iframeOverlay} />
+                                                        </div>
+                                                    )}
+                                                </a>
+                                                <div className={styles.projectInfo}>
+                                                    <h3>{project.title}</h3>
+                                                    <p>{project.desc}</p>
+                                                    <a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.viewButton}>
+                                                        View Live Site <ExternalLink size={18} />
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </ScrollAnimation>
+                                    ))}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    
+                    <ScrollAnimation className={styles.sectionHeader} style={{ marginTop: '4rem' }}>
+                        <Button href="/contact" size="lg">Start Your Project With Us <ArrowRight size={20} /></Button>
+                    </ScrollAnimation>
+                </div>
+            </section>
             
             <Footer />
         </div>

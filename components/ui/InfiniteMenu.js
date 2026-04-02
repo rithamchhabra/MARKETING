@@ -401,7 +401,8 @@ function makeVertexArray(gl, bufLocNumElmPairs, indices) {
 }
 
 function resizeCanvasToDisplaySize(canvas) {
-  const dpr = Math.min(2, window.devicePixelRatio);
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
+  const dpr = isMobile ? 1 : Math.min(2, window.devicePixelRatio);
   const displayWidth = Math.round(canvas.clientWidth * dpr);
   const displayHeight = Math.round(canvas.clientHeight * dpr);
   const needResize = canvas.width !== displayWidth || canvas.height !== displayHeight;
@@ -604,6 +605,20 @@ class InfiniteGridMenu {
     this.onMovementChange = onMovementChange || (() => {});
     this.scaleFactor = scale;
     this.camera.position[2] = 3 * scale;
+
+    this.handleContextLost = (e) => {
+      e.preventDefault();
+      if (this.rafId) cancelAnimationFrame(this.rafId);
+    };
+
+    this.handleContextRestored = () => {
+      this.#init(onInit);
+      this.run(this.#time);
+    };
+
+    this.canvas.addEventListener('webglcontextlost', this.handleContextLost, false);
+    this.canvas.addEventListener('webglcontextrestored', this.handleContextRestored, false);
+
     this.#init(onInit);
   }
 
@@ -633,6 +648,17 @@ class InfiniteGridMenu {
 
   destroy() {
     if (this.rafId) cancelAnimationFrame(this.rafId);
+    this.canvas.removeEventListener('webglcontextlost', this.handleContextLost);
+    this.canvas.removeEventListener('webglcontextrestored', this.handleContextRestored);
+    
+    // Resource cleanup
+    const gl = this.gl;
+    if (gl) {
+      if (this.discVAO) gl.deleteVertexArray(this.discVAO);
+      if (this.discProgram) gl.deleteProgram(this.discProgram);
+      if (this.tex) gl.deleteTexture(this.tex);
+      if (this.discInstances?.buffer) gl.deleteBuffer(this.discInstances.buffer);
+    }
   }
 
   #init(onInit) {

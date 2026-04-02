@@ -23,6 +23,7 @@ const Header = ({ dark = false }) => {
         { name: "Services", href: "/services", hasMega: true },
         { name: "Portfolio", href: "/portfolio" },
         { name: "Case Studies", href: "/case-studies" },
+        { name: "Blog", href: "/blog" },
         { name: "About", href: "/about" },
     ];
 

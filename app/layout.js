@@ -16,6 +16,11 @@ const outfit = Outfit({
 export const metadata = {
   title: "MarketingNiti | Premium Digital Marketing Agency",
   description: "MarketingNiti helps businesses scale with data-driven marketing, SEO, and premium technology solutions.",
+  icons: {
+    icon: "/favicon.jpg",
+    shortcut: "/favicon.jpg",
+    apple: "/favicon.jpg",
+  },
 };
 
 import FloatingCTA from "@/components/FloatingCTA";

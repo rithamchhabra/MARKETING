@@ -152,6 +152,8 @@ const Beams = ({
   rotation = 0,
   background = '#000000'
 }) => {
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
+  const activeBeamNumber = isMobile ? Math.min(beamNumber, 4) : beamNumber;
   const meshRef = useRef(null);
   const beamMaterial = useMemo(
     () =>
@@ -213,7 +215,7 @@ const Beams = ({
   return (
     <CanvasWrapper>
       <group rotation={[0, 0, THREE.MathUtils.degToRad(rotation)]}>
-        <PlaneNoise ref={meshRef} material={beamMaterial} count={beamNumber} width={beamWidth} height={beamHeight} />
+        <PlaneNoise ref={meshRef} material={beamMaterial} count={activeBeamNumber} width={beamWidth} height={beamHeight} />
         <DirLight color={lightColor} position={[0, 3, 10]} />
       </group>
       <ambientLight intensity={1} />

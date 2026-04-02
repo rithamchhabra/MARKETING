@@ -40,9 +40,7 @@ const PORTFOLIO_CATEGORIES = [
         projects: [
             { title: "PCL Construction", url: "https://www.pcl.com/ca/en", desc: "A global leader in construction and infrastructure development." },
             { title: "Triveni Group", url: "https://www.trivenigroup.com/", desc: "Large-scale engineering and multi-industry conglomerate." },
-            { title: "Grizzly", url: "https://www.wearegrizzly.com", desc: "A premier corporate agency website showcasing stunning premium design." },
-            { title: "Blue Stag", url: "https://www.bluestag.co.uk", desc: "A creative branding and digital design agency portfolio." },
-            { title: "Ramotion", url: "https://www.ramotion.com", desc: "A sleek digital product agency site built for high performance." }
+            { title: "Blue Stag", url: "https://www.bluestag.co.uk", desc: "A creative branding and digital design agency portfolio." }
         ]
     },
     {
